@@ -1,0 +1,25 @@
+meta {
+  name: 16 - Investigator - User By Phone
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/investigator/user-by-phone/{{phone}}
+  auth: none
+}
+
+headers {
+  X-Investigator-Token: {{investigatorToken}}
+}
+
+script:post-response {
+  if (res.body && res.body.userId) {
+    bru.setVar("victimUserId", res.body.userId);
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("userId returned", () => { expect(res.body.userId).to.be.a("string"); });
+}

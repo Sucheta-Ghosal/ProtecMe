@@ -1,0 +1,19 @@
+meta {
+  name: 11 - Play Evidence (streams audio)
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/evidence/play/{{evidenceId}}
+  auth: none
+}
+
+tests {
+  test("status 200 or 206", () => {
+    expect([200, 206]).to.include(res.status);
+  });
+  test("content-type set", () => {
+    expect(res.headers["content-type"]).to.exist;
+  });
+}

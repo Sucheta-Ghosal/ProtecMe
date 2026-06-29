@@ -1,0 +1,39 @@
+meta {
+  name: 09 - Request Evidence Upload (mock SAS)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/evidence/request-upload
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "incidentId": "{{caseIncidentId}}",
+    "userId": "{{userId}}",
+    "type": "audio"
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.evidenceId) {
+    bru.setVar("evidenceIdMock", res.body.evidenceId);
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("returns uploadUrl", () => {
+    expect(res.body.uploadUrl).to.be.a("string");
+  });
+  test("returns evidenceId", () => {
+    expect(res.body.evidenceId).to.be.a("string");
+  });
+}

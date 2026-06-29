@@ -1,0 +1,22 @@
+meta {
+  name: 18 - Investigator - Incident Detail
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/investigator/incidents/{{caseIncidentId}}
+  auth: none
+}
+
+headers {
+  X-Investigator-Token: {{investigatorToken}}
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("incident + evidence returned", () => {
+    expect(res.body.incident).to.exist;
+    expect(res.body.evidence).to.be.an("array");
+  });
+}

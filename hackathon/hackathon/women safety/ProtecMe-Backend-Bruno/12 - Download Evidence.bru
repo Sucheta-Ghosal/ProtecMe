@@ -1,0 +1,17 @@
+meta {
+  name: 12 - Download Evidence
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/evidence/download/{{evidenceId}}
+  auth: none
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("attachment header", () => {
+    expect(res.headers["content-disposition"]).to.match(/attachment/i);
+  });
+}

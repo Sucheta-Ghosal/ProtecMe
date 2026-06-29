@@ -1,0 +1,33 @@
+meta {
+  name: 04 - Trigger SOS (Shutdown bypasses cooldown)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/sos/trigger
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "triggerType": "SHUTDOWN",
+    "location": "{{location}}",
+    "reason": "SWITCHED_OFF_WITH_BATTERY"
+  }
+}
+
+tests {
+  test("status 200 (shutdown bypasses cooldown)", () => {
+    expect(res.status).to.equal(200);
+  });
+  test("reason echoed", () => {
+    expect(res.body.reason).to.equal("SWITCHED_OFF_WITH_BATTERY");
+  });
+}

@@ -1,0 +1,34 @@
+meta {
+  name: 08 - Append Daily Note
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/notes/append
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "noteText": "Feeling unsafe near the metro station. The same person has followed me twice this week.",
+    "deviceId": "demo-device",
+    "appVersion": "0.1.0"
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("user cannot view it after submit", () => {
+    expect(res.body.visibleToUserAfterSubmit).to.equal(false);
+  });
+  test("appendOnly true", () => {
+    expect(res.body.appendOnly).to.equal(true);
+  });
+}

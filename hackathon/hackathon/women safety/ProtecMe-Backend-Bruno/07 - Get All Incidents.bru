@@ -1,0 +1,16 @@
+meta {
+  name: 07 - Get All Incidents
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/incidents
+  auth: none
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("count is a number", () => { expect(res.body.count).to.be.a("number"); });
+  test("incidents is an array", () => { expect(res.body.incidents).to.be.an("array"); });
+}

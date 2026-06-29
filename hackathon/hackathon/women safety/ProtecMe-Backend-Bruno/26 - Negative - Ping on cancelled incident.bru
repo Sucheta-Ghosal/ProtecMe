@@ -1,0 +1,32 @@
+meta {
+  name: 26 - Negative - Ping on cancelled incident
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/location/ping
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "incidentId":     "{{caseIncidentId}}",
+    "userId":         "{{userId}}",
+    "latitude":       12.9716,
+    "longitude":      77.5946,
+    "accuracyMeters": 8,
+    "batteryPercent": 45,
+    "isCharging":     false
+  }
+}
+
+tests {
+  test("status 410", () => { expect(res.status).to.equal(410); });
+  test("continue=false", () => { expect(res.body.continue).to.equal(false); });
+}

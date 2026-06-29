@@ -1,0 +1,21 @@
+meta {
+  name: 21 - Investigator - Access Log Audit
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/investigator/access-log/{{caseIncidentId}}
+  auth: none
+}
+
+headers {
+  X-Investigator-Token: {{investigatorToken}}
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("logs is an array", () => {
+    expect(res.body.logs).to.be.an("array");
+  });
+}

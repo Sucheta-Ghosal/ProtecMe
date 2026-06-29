@@ -1,0 +1,26 @@
+meta {
+  name: 14 - Cancel SOS (wrong PIN)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/sos/cancel
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "incidentId": "{{caseIncidentId}}",
+    "pin": "9999"
+  }
+}
+
+tests {
+  test("status 401", () => { expect(res.status).to.equal(401); });
+}

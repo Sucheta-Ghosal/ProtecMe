@@ -1,0 +1,30 @@
+meta {
+  name: 05 - Negative - Invalid Trigger
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/sos/trigger
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "triggerType": "HACK_ATTEMPT",
+    "location": "{{location}}"
+  }
+}
+
+tests {
+  test("status 400", () => { expect(res.status).to.equal(400); });
+  test("errorCode INVALID_TRIGGER", () => {
+    expect(res.body.errorCode).to.equal("INVALID_TRIGGER");
+  });
+}

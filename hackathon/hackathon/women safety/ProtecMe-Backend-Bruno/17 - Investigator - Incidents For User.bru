@@ -1,0 +1,21 @@
+meta {
+  name: 17 - Investigator - Incidents For User
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/investigator/incidents-for-user/{{victimUserId}}
+  auth: none
+}
+
+headers {
+  X-Investigator-Token: {{investigatorToken}}
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("incidents is an array", () => {
+    expect(res.body.incidents).to.be.an("array");
+  });
+}

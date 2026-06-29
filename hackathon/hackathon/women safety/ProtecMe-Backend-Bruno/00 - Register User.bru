@@ -1,0 +1,36 @@
+meta {
+  name: 00 - Register User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/users/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "phone": "{{phone}}",
+    "identityType": "AADHAAR",
+    "identityNumber": "1234-5678-9012",
+    "pin": "{{pin}}",
+    "voiceCode": "Blue Lotus",
+    "guardians": [
+      { "name": "Mom",    "phone": "+919888888888", "relationship": "Parent", "priority": 1 },
+      { "name": "Friend", "phone": "+919777777777", "relationship": "Friend", "priority": 2 }
+    ]
+  }
+}
+
+tests {
+  test("status 200 or 409 (already registered)", () => {
+    expect([200, 409]).to.include(res.status);
+  });
+}

@@ -1,0 +1,34 @@
+meta {
+  name: 10 - Upload Real Audio (multipart - GridFS)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/evidence/upload
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(C:/Users/t-desinghal/OneDrive - Microsoft/Desktop/women safety/sample.mp3)
+  incidentId: {{caseIncidentId}}
+  userId: {{userId}}
+}
+
+script:post-response {
+  if (res.body && res.body.evidenceId) {
+    bru.setVar("evidenceId", res.body.evidenceId);
+    console.log("Saved evidenceId =", res.body.evidenceId);
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("evidenceId returned", () => {
+    expect(res.body.evidenceId).to.be.a("string");
+  });
+  test("gridFsFileId returned", () => {
+    expect(res.body.gridFsFileId).to.be.a("string");
+  });
+}

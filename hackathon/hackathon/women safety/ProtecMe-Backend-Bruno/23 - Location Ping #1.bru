@@ -1,0 +1,35 @@
+meta {
+  name: 23 - Location Ping #1
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/location/ping
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "incidentId":     "{{caseIncidentId}}",
+    "userId":         "{{userId}}",
+    "latitude":       12.9716,
+    "longitude":      77.5946,
+    "accuracyMeters": 8,
+    "speedKmh":       4.2,
+    "batteryPercent": 50,
+    "isCharging":     false,
+    "source":         "GPS"
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("continue=true", () => { expect(res.body.continue).to.equal(true); });
+  test("pingCount >= 1", () => { expect(res.body.pingCount).to.be.at.least(1); });
+}

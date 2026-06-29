@@ -1,0 +1,29 @@
+# ===== Android / Gradle =====
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/local.properties
+android/.cxx/
+
+# ===== Build outputs / binaries =====
+*.apk
+*.aab
+*.ap_
+
+# ===== .NET =====
+[Bb]in/
+[Oo]bj/
+**/local.settings.json
+
+# ===== IDE / Editor =====
+.vs/
+.idea/
+*.iml
+*.user
+*.suo
+
+# ===== OS =====
+.DS_Store
+Thumbs.db

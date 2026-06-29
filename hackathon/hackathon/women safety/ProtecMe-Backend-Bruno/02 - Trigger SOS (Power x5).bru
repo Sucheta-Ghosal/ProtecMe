@@ -1,0 +1,37 @@
+meta {
+  name: 02 - Trigger SOS (Power x5)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/sos/trigger
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "triggerType": "POWER_5",
+    "location": "{{location}}"
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.incidentId) {
+    bru.setVar("incidentId", res.body.incidentId);
+    bru.setVar("caseIncidentId", res.body.incidentId);
+    console.log("Saved incidentId =", res.body.incidentId);
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("returns incidentId", () => { expect(res.body.incidentId).to.be.a("string"); });
+  test("status success", () => { expect(res.body.status).to.equal("success"); });
+}

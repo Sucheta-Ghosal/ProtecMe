@@ -1,0 +1,30 @@
+meta {
+  name: 06 - Negative - Unknown User
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/sos/trigger
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "ghost_user_xyz",
+    "triggerType": "POWER_5",
+    "location": "{{location}}"
+  }
+}
+
+tests {
+  test("status 401", () => { expect(res.status).to.equal(401); });
+  test("errorCode UNKNOWN_USER", () => {
+    expect(res.body.errorCode).to.equal("UNKNOWN_USER");
+  });
+}

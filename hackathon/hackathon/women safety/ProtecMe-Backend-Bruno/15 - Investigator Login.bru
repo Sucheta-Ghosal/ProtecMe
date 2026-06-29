@@ -1,0 +1,34 @@
+meta {
+  name: 15 - Investigator Login
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/investigator/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "badgeId": "POL-001",
+    "password": "protecme123"
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.token) {
+    bru.setVar("investigatorToken", res.body.token);
+    console.log("Saved investigatorToken =", res.body.token);
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("token returned", () => { expect(res.body.token).to.be.a("string"); });
+}

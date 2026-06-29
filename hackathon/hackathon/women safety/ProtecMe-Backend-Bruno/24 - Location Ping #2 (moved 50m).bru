@@ -1,0 +1,36 @@
+meta {
+  name: 24 - Location Ping #2 (moved 50m)
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{baseUrl}}/location/ping
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "incidentId":     "{{caseIncidentId}}",
+    "userId":         "{{userId}}",
+    "latitude":       12.9720,
+    "longitude":      77.5951,
+    "accuracyMeters": 6,
+    "speedKmh":       5.0,
+    "batteryPercent": 49,
+    "isCharging":     false,
+    "source":         "GPS"
+  }
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("distanceMeters > 0", () => {
+    expect(res.body.distanceMeters).to.be.greaterThan(0);
+  });
+}

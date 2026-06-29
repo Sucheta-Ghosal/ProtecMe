@@ -1,0 +1,30 @@
+meta {
+  name: 03 - Trigger SOS (Voice Code)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/sos/trigger
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "triggerType": "VOICE_CODE",
+    "location": "{{location}}",
+    "mode": "ACTIVE"
+  }
+}
+
+tests {
+  test("status 200 or 409 (cooldown)", () => {
+    expect([200, 409]).to.include(res.status);
+  });
+}

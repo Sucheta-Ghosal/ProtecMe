@@ -1,0 +1,18 @@
+meta {
+  name: 19 - Investigator - Notes
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/investigator/notes/{{victimUserId}}
+  auth: none
+}
+
+headers {
+  X-Investigator-Token: {{investigatorToken}}
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+}

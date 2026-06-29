@@ -1,0 +1,21 @@
+meta {
+  name: 20 - Investigator - Download Bundle
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/investigator/bundle/{{caseIncidentId}}
+  auth: none
+}
+
+headers {
+  X-Investigator-Token: {{investigatorToken}}
+}
+
+tests {
+  test("status 200", () => { expect(res.status).to.equal(200); });
+  test("zip content-type", () => {
+    expect(res.headers["content-type"]).to.match(/zip/i);
+  });
+}
